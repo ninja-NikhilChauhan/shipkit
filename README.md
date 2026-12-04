@@ -19,3 +19,4 @@ Each feature has its own folder in `app/`: `catalog` (categories and products), 
 ## Preview links on Vercel
 
 Vercel finds the FastAPI `app` in `app/main.py` by itself, and reads the Python version from `.python-version`. Once the repository is imported into Vercel, every pull request gets its own preview link, and main is the production site. In the Vercel project's Environment Variables, set `SHIPKIT_PAYMENT_KEY` to a made-up value such as `pay_test_123`: it stands for a real secret, so never use one you use anywhere else. On Vercel the database lives in `/tmp` and starts from the sample groceries, so every preview starts the same.
+
