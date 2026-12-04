@@ -1,0 +1,6 @@
+<table class="bill">
+  <tr><td>Items</td><td class="amount">{{ totals['items']|rupees }}</td></tr>
+  <tr><td>Delivery fee</td><td class="amount">{% if totals.delivery_fee %}{{ totals.delivery_fee|rupees }}{% else %}Free{% endif %}</td></tr>
+  <tr><td>Handling fee</td><td class="amount">{{ totals.handling_fee|rupees }}</td></tr>
+  <tr class="total"><td>To pay</td><td class="amount">{{ totals.total|rupees }}</td></tr>
+</table>

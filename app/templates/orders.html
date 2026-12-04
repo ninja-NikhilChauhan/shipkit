@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My orders · Shipkit{% endblock %}
+{% block content %}
+<h1>My orders</h1>
+{% if orders %}
+<ul class="orders">
+  {% for order in orders %}
+  <li><a href="/orders/{{ order.id }}">Order #{{ order.id }}</a> · {{ order.total_paise|rupees }} · {{ order.status.stage }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No orders yet. <a href="/">Start shopping</a></p>
+{% endif %}
+{% endblock %}

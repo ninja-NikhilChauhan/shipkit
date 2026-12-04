@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Your cart · Shipkit{% endblock %}
+{% block content %}
+<h1>Your cart</h1>
+{% if lines %}
+<table class="lines">
+  {% for line in lines %}
+  <tr>
+    <td>{{ line.emoji }} {{ line.name }} ({{ line.unit }})</td>
+    <td>
+      <form method="post" action="/cart/update" class="inline">
+        <input type="hidden" name="product_id" value="{{ line.product_id }}">
+        <input type="hidden" name="quantity" value="{{ line.quantity - 1 }}">
+        <button aria-label="One less {{ line.name }}">−</button>
+      </form>
+      <span class="quantity">{{ line.quantity }}</span>
+      <form method="post" action="/cart/update" class="inline">
+        <input type="hidden" name="product_id" value="{{ line.product_id }}">
+        <input type="hidden" name="quantity" value="{{ line.quantity + 1 }}">
+        <button aria-label="One more {{ line.name }}">+</button>
+      </form>
+    </td>
+    <td class="amount">{{ line.line_paise|rupees }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% include "bill.html" %}
+<p><a href="/checkout" class="button">Go to checkout</a></p>
+{% else %}
+<p>Your cart is empty. <a href="/">Start shopping</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.id }} · Shipkit{% endblock %}
+{% block content %}
+<h1>Order #{{ order.id }}</h1>
+<p class="status" id="status" data-order="{{ order.id }}">{{ status.stage }}{% if status.stage != "Delivered" %} · arriving in {{ status.minutes_left }} min{% endif %}</p>
+<p>Placed at {{ order.created_at|clock_time }} for {{ order.name }}, {{ order.address }}</p>
+<table class="lines">
+  {% for item in order['items'] %}
+  <tr><td>{{ item.name }} × {{ item.quantity }}</td><td class="amount">{{ (item.price_paise * item.quantity)|rupees }}</td></tr>
+  {% endfor %}
+</table>
+<table class="bill">
+  <tr><td>Items</td><td class="amount">{{ order.items_paise|rupees }}</td></tr>
+  <tr><td>Delivery fee</td><td class="amount">{% if order.delivery_fee_paise %}{{ order.delivery_fee_paise|rupees }}{% else %}Free{% endif %}</td></tr>
+  <tr><td>Handling fee</td><td class="amount">{{ order.handling_fee_paise|rupees }}</td></tr>
+  <tr class="total"><td>Paid</td><td class="amount">{{ order.total_paise|rupees }}</td></tr>
+</table>
+<script src="/static/order.js"></script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+{% for shelf in shelves %}
+<section>
+  <h2>{{ shelf.name }}</h2>
+  <ul class="products">
+    {% for p in shelf.products %}
+    <li class="product" id="product-{{ p.id }}">
+      <span class="emoji">{{ p.emoji }}</span>
+      <span class="name">{{ p.name }}</span>
+      <span class="unit">{{ p.unit }}</span>
+      <span class="price">{{ p.price_paise|rupees }}</span>
+      {% if p.stock > 0 %}
+      <form method="post" action="/cart/add">
+        <input type="hidden" name="product_id" value="{{ p.id }}">
+        <input type="hidden" name="back" value="{{ back }}">
+        <button aria-label="Add {{ p.name }}">Add</button>
+      </form>
+      {% else %}
+      <button disabled aria-label="{{ p.name }}: out of stock">Out of stock</button>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

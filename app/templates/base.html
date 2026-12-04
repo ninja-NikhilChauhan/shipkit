@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Shipkit{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo"><strong>Shipkit</strong></a> <span class="tagline">groceries in 10 minutes</span>
+    <a href="/orders">My orders</a>
+    <a href="/cart" class="cart">Cart ({{ cart_count }})</a>
+  </nav>
+  <nav class="categories">{% for c in categories %}<a href="/c/{{ c.slug }}">{{ c.name }}</a>{% endfor %}</nav>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>
